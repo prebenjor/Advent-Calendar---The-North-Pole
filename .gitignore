@@ -1,0 +1,7 @@
+node_modules/
+dist/
+output/
+.client.mjs
+*.zip
+.env*
+*.log

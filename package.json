@@ -1,0 +1,35 @@
+{
+  "name": "advent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "browser": "node tests/browser.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4186 --strictPort"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/alegreya": "5.3.1",
+    "@fontsource/alegreya-sans": "5.3.1",
+    "@fontsource/caveat": "5.3.1",
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@types/node": "26.6.12",
+    "pixi.js": "8.23.0",
+    "playwright": "1.58.2",
+    "svelte": "5.61.0",
+    "svelte-check": "4.8.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  },
+  "type": "module"
+}
