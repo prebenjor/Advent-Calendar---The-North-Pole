@@ -76,6 +76,7 @@ export function plan(g:Game,i:number,ahead=0){
 }
 export function obstruction(g:Game){
  const p=payload(g)
+ if(g.leg)return 'On the Christmas run'
  if(g.flight)return 'Sleigh away'
  if(p.size>p.space||p.kg>p.limit)return 'Reduce the load or change the fittings'
  if(g.day===18){
@@ -149,7 +150,7 @@ export function skyTick(g:Game){
  }
  if(g.door===18&&g.tests.every(Boolean))g.door=19
  if(g.door===19&&mapped(g)>=5)g.door=20
- if(g.flight||g.seen<19||!g.autoMap&&!g.dispatchSky)return
+ if(g.leg||g.flight||g.seen<19||!g.autoMap&&!g.dispatchSky)return
  const p=payload(g)
  if(p.count<6||p.size>p.space||p.kg>p.limit)return
  if(g.seen>=20&&g.dispatchSky){

@@ -82,7 +82,7 @@ export function install(g:Game,i:number){
  g.iron-=motorCosts[i];g.planks-=20;g.machines[i]=true
 }
 export function speedFor(g:Game,b:number){
- const drive=running(g,3)?1.5:1
+ const drive=(running(g,3)?1.5:1)*(1+Number(g.clockMode===1&&g.reserveTime>=.25)+Number(g.stopsHome.filter(Boolean).length>=2))
  if(g.benches===1||!g.jobs[1-b])return drive
  return drive*1.6*(b?100-g.share:g.share)/100
 }

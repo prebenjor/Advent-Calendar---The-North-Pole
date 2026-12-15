@@ -35,7 +35,7 @@ export function chooseTrail(g:Game,i:number){
  g.lead=g.pairs[i*2];g.mate=g.pairs[i*2+1]
 }
 export function hitch(g:Game){
- if(g.seen<13||g.trek||!pathOpen(g,g.trail))return
+ if(g.leg||g.seen<13||g.trek||!pathOpen(g,g.trail))return
  g.pairs[g.trail*2]=g.lead;g.pairs[g.trail*2+1]=g.mate
  const trip=team(g)
  g.haulWool=trip.wool
@@ -94,7 +94,7 @@ export function manifest(g:Game,limit=36){
 }
 export function nextGift(g:Game){
  if(!g.parcels[0])return readyGift(g,0)?0:-1
- return g.parcels.findIndex((m,i)=>readyGift(g,i)&&(!g.filterGift||kind(i)===g.filterGift-1)&&(g.refit?m>0&&m<g.method:!m))
+ return g.parcels.findIndex((m,i)=>!g.sealed[i%12]&&g.sealing!==i%12+1&&readyGift(g,i)&&(!g.filterGift||kind(i)===g.filterGift-1)&&(g.refit?m>0&&m<g.method:!m))
 }
 export function batch(g:Game){
  const copy={...g,parcels:g.parcels.slice()}
@@ -175,7 +175,7 @@ export function hillTick(g:Game){
  if(g.door===14&&g.runs[2]&&g.woven>=12)g.door=15
  if(g.seen<15)return
  if(!g.wrapTime&&g.packing&&g.parcels[0])wrap(g)
- if(g.wrapTime&&!(g.wrapTime-=.25)){
+ if(g.wrapTime&&!(g.wrapTime=Math.max(0,g.wrapTime-.25*(1+Number(g.clockMode===1&&g.reserveTime>=.25)+Number(g.stopsHome.some(Boolean)))))){
   g.parcels[g.parcel-1]=g.fold;g.fold=g.parcel=0
  }
  if(g.door===15&&wrapped(g)>=18)g.door=16

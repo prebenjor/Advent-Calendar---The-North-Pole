@@ -47,7 +47,7 @@ test('reserves and partial batches',()=>{
 import {valid} from '../src/platform'
 test('invalid saves stay out',()=>{
  const g=fresh();expect(valid(g)).toBe(true)
- for(const data of [{logs:-1},{version:6},{levels:[1]},{old:20},{trees:NaN},{watch:2000000},{door:4},{age:1e9}])expect(valid({...g,...data})).toBe(false)
+ for(const data of [{logs:-1},{version:7},{levels:[1]},{old:20},{trees:NaN},{watch:2000000},{door:4},{age:1e9}])expect(valid({...g,...data})).toBe(false)
 })
 test('a cold furnace loses the last quarter second and can recover',()=>{
  const g=fresh();g.levels=[1,1,1,1,1,2,2];g.door=3;g.built.fill(true);g.trees=24;g.logs=200;g.mode=4;g.fuel=3;g.coal=10

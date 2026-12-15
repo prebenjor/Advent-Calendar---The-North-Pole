@@ -8,7 +8,7 @@ test('version four keeps the chapter tabs and defaults to local light',()=>{
  const old:Record<string,unknown>={...fresh(),version:4,sections:Array(17).fill(0)}
  for(const k of Object.keys(sky()))delete old[k]
  const g=migrate(old)!
- expect(g.lightMode).toBe(0);expect(g.sections).toHaveLength(21)
+ expect(g.lightMode).toBe(0);expect(g.sections).toHaveLength(25)
  expect(valid({...g,weatherClock:720})).toBe(false)
  expect(valid({...g,aboard:Array(36).fill(true)})).toBe(false)
 })

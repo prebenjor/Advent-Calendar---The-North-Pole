@@ -73,7 +73,7 @@ export const sawTime=(g:Game)=>(g.built[1]?3:4)-.25*g.books[1]
 export const baseYield=(g:Game,i:number)=>Number(g.veins[i])+Number(g.veins[i+2])
 export const mineCycle=(g:Game)=>(g.haul?4:6)-Number(g.toys[2]>=6)-Number(g.studies[4])
 export const ironYield=(g:Game)=>(g.gear[1]?3:2)+Number(g.loads[0]>=24)
-export const finished=(g:Game)=>g.reports.every(Boolean)
+export const finished=(g:Game)=>g.stopsHome.every(Boolean)
 export function paperBlock(g:Game){
  if(g.dry)return g.fire?'Drying · '+Math.ceil(g.dry)+'s':'Sheets still wet. Light the stove.'
  if(!g.press)return 'Press stopped'

@@ -12,7 +12,7 @@ function legacy(){
 }
 test('old files migrate once and retain supplies',()=>{
  const old=legacy(),g=migrate(old)!
- expect(g.door).toBe(5);expect(g.sections).toEqual([0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])
+ expect(g.door).toBe(5);expect(g.sections).toEqual([0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])
  expect(g.logs).toBe(old.logs);expect(migrate(g)).toEqual(g)
  expect(migrate({...old,done:false,trained:[true,true,false]})?.door).toBe(4)
  expect(migrate({...old,logs:-50})).toBeUndefined()

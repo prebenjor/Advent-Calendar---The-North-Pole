@@ -23,9 +23,16 @@
     paint.clear()
     if(still||document.hidden)return
     const t=performance.now()/1000,w=app.screen.width,h=app.screen.height
-    if(day<3||day===12||day===13||day===18||day===20)for(const [x,y,z] of flakes){
+    if(day<3||day===12||day===13||day===18||day===20||day===21)for(const [x,y,z] of flakes){
      if(x>atmosphere.snow*1.7)continue
      paint.circle((x*w+Math.sin(t*.45+y*35)*16+t*6)%w,(y*h+t*(8+z*22))%h,.55+1.6*z).fill({color:0xfff9e9,alpha:.25+z*.6})
+    }
+    if(day===24||day===21)for(const [x,y,z] of flakes.slice(0,72)){
+     const u=day===24?(x+t*.028*(1+z))%1:.5+(x-.5)*(.08+y*.43)
+     const v=day===24?y*.57:y*.66+.09
+     const glow=Math.max(0,Math.sin(t*(1.6+z)+x*80))**6
+     paint.circle(w*u,h*v,1.5+glow*2).fill({color:0xffdf93,alpha:.75*glow})
+     paint.circle(w*u,h*v,9).fill({color:0xffd673,alpha:.14*glow})
     }
     if(day===17)for(const [x,y,z] of flakes.slice(0,36)){
      const a=t*.45+x*6.28,r=w*(.07+y*.18)
@@ -39,12 +46,13 @@
   return ()=>{disposed=true;if(ready)destroy()}
  })
 </script>
-<div bind:this={host} class="scene" class:village={!day} class:chapter={day>=5&&day<9} class:rail={day>=9&&day<13} class:hill={day>=13&&day<17} class:sky={day>=17} style:background-position={day?(day%2?'0%':'100%')+' '+((day-1)%4>=2?'100%':'0%'):'center'}>{#if !day}<div class="land"></div><canvas class="air" bind:this={skyCanvas}></canvas>{/if}</div>
+<div bind:this={host} class="scene" class:village={!day} class:chapter={day>=5&&day<9} class:rail={day>=9&&day<13} class:hill={day>=13&&day<17} class:sky={day>=17&&day<21} class:eve={day>=21} class:treeScene={day===21} style:background-position={day?(day%2?'0%':'100%')+' '+((day-1)%4>=2?'100%':'0%'):'center'}>{#if !day}<div class="land"></div><canvas class="air" bind:this={skyCanvas}></canvas>{/if}</div>
 <style>
 .scene{position:absolute;inset:0;background:url(/work.png) no-repeat;background-size:200% 200%;overflow:hidden;pointer-events:none}
 .hill{background-image:url(/hill.png)}
 .rail{background-image:url(/rail.png)}
 .chapter{background-image:url(/chapter.png)}
+.eve{background-image:url(/eve.png)}
 .sky{background-image:url(/sky.png)}
 .village{background:#152948}
 .land,.air{position:absolute;inset:0;width:100%;height:100%}

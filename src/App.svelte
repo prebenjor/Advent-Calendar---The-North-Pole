@@ -4,6 +4,8 @@
  import {names,entries,projects,workers,tools,effects} from './content'
  import {fresh,advance,away,plots,delay,mature,rates,percent,floor,manual,price,available,buy,deposit,ship,build,recipe,heat,sustainable,land,recruit,train,promote,type Game} from './sim'
  import {air,lightChoices,weatherChoices,lighting} from './air'
+ import Eve from './Eve.svelte'
+ import {eveProgress,hung,bags,visited,places} from './eve'
  import Sky from './Sky.svelte'
  import {skyProgress,mastered,cleared,mapped,payload,spells,sites,coasts} from './sky'
  import Hills from './Hills.svelte'
@@ -12,7 +14,7 @@
  import {toyNames,treats,recipes,sum,motors,speedFor,power,running,stops,wishesMade,winterProgress} from './winter'
  import Chapter from './Chapter.svelte'
  import {finished,baseYield,mineCycle,sawTime,paperBlock,kind,boardYield} from './chapter'
- import {load,save,migrate,sound} from './platform'
+ import {load,save,migrate,sound,carol} from './platform'
  let g=fresh(),ready=false,writing=false,warning='',notice='',modal='',page=1,preview=0,speed=false
  let wallTime=new Date()
  $: atmosphere=air(wallTime,g.lightMode,g.snowMode)
@@ -29,8 +31,8 @@
  const unit=(n:number,word:string)=>word+(n===1?'':'s')
  const amount=(n:number,word:string)=>fmt(n)+' '+unit(n,word)
  const sec=(n:number)=>Math.floor(n/60)+'m '+Math.floor(n%60)+'s'
- const labels=[[],['Grove','Tools','Land','Order'],['Blueprint','Sawmill','Supply'],['Stove','Heat','Supply'],['Crew','Promotion','Supply'],['Vat','Bindery','Supply'],['Letters','Guides','Filed letters'],['Tunnels','Haulage','Supply'],['Furnace','Patterns','Liv’s order'],['Catalogue','Line','Names'],['Oven','Rota','Recipe book'],['Machines','Power','Controls'],['Stations','Train','Sled'],['Pair','Trails','Training'],['Loom','Patterns','Sewing'],['Table','Batch','Cargo'],['Studies','Engines','Field test'],['Charms','Practice','Gifts'],['Fittings','Load','Circuits'],['Chart','Survey','Logbook'],['Outlook','Instruments','Flights']]
- const goals=['','Send 2,400 logs to the workshop','Finish the workshop roof','Run the furnace on charcoal for one minute','Train all three workers','Make 180 sheets and print a book','File 24 Christmas wishes','Open the upper seams and mine 120 iron ore','Turn two axles for Liv’s train','Fill 12 wishes across all three toys','Bake 14 trays, learn four recipes and make a house','Build three machines and turn 24 fittings','Deliver the practice sled by rail','Run Birch lane twice, then cross the river twice','Weave 12 bolts and cross the pass in a lined harness','Wrap 18 named gifts','Fit ten engines and test the spring rack','Master Feather stone and one other charm','Fly all three practice circuits','Chart five landmarks','Bring a report home from each valley and coast']
+ const labels=[[],['Grove','Tools','Land','Order'],['Blueprint','Sawmill','Supply'],['Stove','Heat','Supply'],['Crew','Promotion','Supply'],['Vat','Bindery','Supply'],['Letters','Guides','Filed letters'],['Tunnels','Haulage','Supply'],['Furnace','Patterns','Liv’s order'],['Catalogue','Line','Names'],['Oven','Rota','Recipe book'],['Machines','Power','Controls'],['Stations','Train','Sled'],['Pair','Trails','Training'],['Loom','Patterns','Sewing'],['Table','Batch','Cargo'],['Studies','Engines','Field test'],['Charms','Practice','Gifts'],['Fittings','Load','Circuits'],['Chart','Survey','Logbook'],['Outlook','Instruments','Flights'],['Branches','Keepsakes','Collection'],['Clock','Gears','Allocation'],['Bags','Tags','Yard'],['Flight','Route','Postcards']]
+ const goals=['','Send 2,400 logs to the workshop','Finish the workshop roof','Run the furnace on charcoal for one minute','Train all three workers','Make 180 sheets and print a book','File 24 Christmas wishes','Open the upper seams and mine 120 iron ore','Turn two axles for Liv’s train','Fill 12 wishes across all three toys','Bake 14 trays, learn four recipes and make a house','Build three machines and turn 24 fittings','Deliver the practice sled by rail','Run Birch lane twice, then cross the river twice','Weave 12 bolts and cross the pass in a lined harness','Wrap 18 named gifts','Fit ten engines and test the spring rack','Master Feather stone and one other charm','Fly all three practice circuits','Chart five landmarks','Bring a report home from each valley and coast','Hang the glass star and four more ornaments','Wind all three clock weights','Seal three bags to leave early','Deliver all 36 wishes before heading home']
  $: d=g.day
  $: tab=labels[d][g.sections[d]]
  $: r=rates(g)
@@ -41,7 +43,7 @@
  $: bill=projects[g.target]
  $: ended=finished(g)
  $: flame=heat(g)
- $: status=['',amount(g.logs,'log')+' · '+r.rate.toFixed(2)+'/s',amount(g.planks,'plank')+' · '+amount(g.beams,'beam'),flame+' heat · '+fmt(g.coal)+' charcoal',g.trained.filter(Boolean).length+' of 3 trained',fmt(g.paper)+' sheets · '+amount(g.books.reduce((a,b)=>a+b,0),'book'),g.sorted+' / 36 letters · '+g.paper+' sheets',fmt(g.rock)+' coal · '+fmt(g.ore)+' ore',fmt(g.iron)+' ingots · '+amount(g.gear.filter(Boolean).length,'pattern')+' fitted',wishesMade(g)+(wishesMade(g)===1?' wish':' wishes')+' filled · '+amount(g.walls,'wall'),recipes(g)+' of 7 recipes · '+amount(sum(g.bakes),'tray'),g.parts+' fittings · '+g.turned+' turned',sum(g.loads)+' freight delivered · '+g.rock+' coal',g.wool+' wool · '+team(g).weight+' kg pull',g.wool+' wool · '+g.woven+' bolts woven',wrapped(g)+' / 36 wrapped · '+manifest(g).space+' spaces',points(g)+' notes · '+g.trials+' / 10 engines',mastered(g)+' charms learned · '+g.sparks+' sparks',payload(g).count+' parcels · '+payload(g).kg+' kg',mapped(g)+' / 7 landmarks · '+g.paper+' sheets',cleared(g)+' / 3 weather reports']
+ $: status=['',amount(g.logs,'log')+' · '+r.rate.toFixed(2)+'/s',amount(g.planks,'plank')+' · '+amount(g.beams,'beam'),flame+' heat · '+fmt(g.coal)+' charcoal',g.trained.filter(Boolean).length+' of 3 trained',fmt(g.paper)+' sheets · '+amount(g.books.reduce((a,b)=>a+b,0),'book'),g.sorted+' / 36 letters · '+g.paper+' sheets',fmt(g.rock)+' coal · '+fmt(g.ore)+' ore',fmt(g.iron)+' ingots · '+amount(g.gear.filter(Boolean).length,'pattern')+' fitted',wishesMade(g)+(wishesMade(g)===1?' wish':' wishes')+' filled · '+amount(g.walls,'wall'),recipes(g)+' of 7 recipes · '+amount(sum(g.bakes),'tray'),g.parts+' fittings · '+g.turned+' turned',sum(g.loads)+' freight delivered · '+g.rock+' coal',g.wool+' wool · '+team(g).weight+' kg pull',g.wool+' wool · '+g.woven+' bolts woven',wrapped(g)+' / 36 wrapped · '+manifest(g).space+' spaces',points(g)+' notes · '+g.trials+' / 10 engines',mastered(g)+' charms learned · '+g.sparks+' sparks',payload(g).count+' parcels · '+payload(g).kg+' kg',mapped(g)+' / 7 landmarks · '+g.paper+' sheets',cleared(g)+' / 3 weather reports',hung(g)+' / 9 ornaments',Math.floor(g.reserveTime)+' seconds saved',bags(g)+' / 12 sealed',visited(g)*3+' / 36 wishes delivered']
  $: hints=['',
   !g.trees&&!g.growing.length?'Plant saplings':tools.some((_,i)=>available(g,i)&&price(g,i)<=g.logs)?'Tools available':r.c>r.p?'Planting is behind':'',
   g.job>=0?projects[g.job].name+' · '+sec(g.left):recipe(g)!==4&&!g.saw?'Check saw supplies':bill&&g.planks>=bill.p&&g.beams>=bill.b?'Ready to build':'',
@@ -53,6 +55,7 @@
   save(g).catch(e=>{writing=false;warning=e.message})
  }
  function open(m:string){
+  g.flying=false
   modal=m
   if(!dialog.open)dialog.showModal()
   dialog.scrollTop=0
@@ -61,20 +64,24 @@
  function ask(text:string,fn:()=>void){question=text;confirmAction=fn;open('Confirm')}
  function journal(i:number){page=i;open('Workshop journal')}
  function update(fn:()=>void){
-  const oldDoor=g.door,wasFinished=finished(g),done=g.done,bench=g.built[0],door=g.door
+  const previousStop=g.lastStop,oldDoor=g.door,wasFinished=finished(g),done=g.done,bench=g.built[0],door=g.door
   fn();if(g.door===8&&g.axles===2)g.door=9;g=g
-  if(!wasFinished&&finished(g)){checkpoint();journal(26)}
-  else if(oldDoor===16&&g.door===17)journal(26)
-  else if(oldDoor===12&&g.door===13)journal(25)
-  else if(oldDoor===8&&g.door===9)journal(24)
-  else if(!done&&g.done){checkpoint();journal(23)}
-  else if(!bench&&g.built[0]&&!dialog.open)journal(21)
+  if(g.lastStop&&previousStop!==g.lastStop&&!finished(g))sound(g,523+visited(g)*32)
+  if(!wasFinished&&finished(g)){checkpoint();carol(g);journal(32)}
+  else if(oldDoor===20&&g.door===21)journal(31)
+  else if(oldDoor===16&&g.door===17)journal(30)
+  else if(oldDoor===12&&g.door===13)journal(29)
+  else if(oldDoor===8&&g.door===9)journal(28)
+  else if(!done&&g.done){checkpoint();journal(27)}
+  else if(!bench&&g.built[0]&&!dialog.open)journal(25)
   if(door<g.door){notice='Door '+g.door+' is ready';sound(g,880);checkpoint()}
  }
  function select(i:number){g.sections[g.day]=i;if(panel)panel.scrollTop=0}
  function enter(i:number,s?:number){
   preview=0
-  if(i>g.door){notice=i>20?'The demo ends at door 20.':goals[i-1]+' to open door '+i+'.';return}
+  if(i>g.door){notice=goals[i-1]+' to open door '+i+'.';return}
+  if(i!==24)g.flying=false
+  if(i===24){speed=false;g.autoMap=false;g.repeatRun=false;g.dispatchSky=false}
   notice='';cutting=planting=false;g.day=i;sound(g,660)
   if(s!==undefined)select(s)
   if(i>g.seen){g.seen=i;journal(i)}
@@ -98,6 +105,7 @@
  function run(ms:number){
   if(warning.startsWith('Another')||!ready)return
   update(()=>{
+   if(document.hidden)g.flying=false
    if(!document.hidden&&ms<2000){
     if(cutting){cutTime+=ms;while(cutTime>=1000/(2+g.levels[0])){manual(g,true);cutTime-=1000/(2+g.levels[0])}}
     if(planting){plantTime+=ms;while(plantTime>=500){manual(g,false);plantTime-=500}}
@@ -108,7 +116,8 @@
   })
  }
  function poll(){const now=Date.now();run(Math.max(0,now-last));last=now}
- function visibility(){poll();speed=cutting=planting=false;checkpoint();sound(g,0)}
+ function pauseTrip(){if(g.flying){g.flying=false;checkpoint()}}
+ function visibility(){g.flying=false;poll();speed=cutting=planting=false;checkpoint();sound(g,0)}
  async function start(){
   try{
    g=await load();writing=true
@@ -132,9 +141,9 @@
   })
   else start()
   const id=setInterval(poll,100),auto=setInterval(checkpoint,15000)
-  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',checkpoint)
+  window.addEventListener('blur',pauseTrip);document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',checkpoint)
   Object.assign(window,{render_game_to_text:()=>JSON.stringify({screen:names[d],modal,tab,goal:goals[g.door],rates:r,warning,...g}),advanceTime:(ms:number)=>{run(ms);last=Date.now()}})
-  return ()=>{clearInterval(id);clearInterval(auto);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',checkpoint);lockRelease()}
+  return ()=>{clearInterval(id);clearInterval(auto);window.removeEventListener('blur',pauseTrip);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',checkpoint);lockRelease()}
  })
  function download(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...g,saved:Date.now()})],{type:'application/json'}));a.download='North-Pole.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -190,14 +199,14 @@
  {/each}
  </defs>
 </svg>
-<main class:still={g.still} class:home={!d}>
+<main class:holy={d===24} class:still={g.still} class:home={!d}>
  {#if warning}<div class="warn">{warning} <button onclick={()=>location.reload()}>Reload</button></div>{/if}
  {#if warning.startsWith('Another')}
  <div style="margin:auto">Read only · Door {g.door} · {amount(g.logs,"log")} · {amount(g.planks,"plank")}</div>
  {:else if !d}
  <Scene {atmosphere} day={0} still={g.still} lit={g.seen}/>
  <div class="shade"></div>
- <header><button onclick={()=>journal(g.seen||1)}>✧　Journal</button>
+ <header><button onclick={()=>journal(ended?32:g.seen||1)}>✧　Journal</button>
  <div class="title"><div>✦　 A N　 A D V E N T　 C A L E N D A R　 ✦</div><h1>The North Pole</h1></div>
  <button onclick={()=>open('Settings')}>⚙　Settings</button></header>
  <div class="grid">
@@ -208,19 +217,18 @@
  onpointerenter={e=>{if(e.pointerType==='mouse')preview=i}} onpointerleave={()=>{preview=0;clearTimeout(hold)}}
  onfocus={()=>preview=i} onblur={()=>preview=0} onpointerdown={()=>point(i)} onpointerup={()=>clearTimeout(hold)} onpointercancel={()=>clearTimeout(hold)}
  onclick={event=>{if(!held||event.detail===0)enter(i);held=false}}>
- {#if i<=g.seen}{#if i<5}{@render picture(i-1)}{:else}<span class="art site" class:later={i>8&&i<17} class:hill={i>12&&i<17} class:sky={i>=17} style:background-position={i>8&&i<17?(i-9)%4*100/3+'% 0%':(i%2?0:100)+'% '+((i-1)%4<2?0:100)+'%'}></span>{/if}<small>{names[i]}</small>
+ {#if i<=g.seen}{#if i<5}{@render picture(i-1)}{:else}<span class="art site" class:later={i>8&&i<17} class:hill={i>12&&i<17} class:sky={i>=17&&i<21} class:eve={i>=21} style:background-position={i>8&&i<17?(i-9)%4*100/3+'% 0%':(i%2?0:100)+'% '+((i-1)%4<2?0:100)+'%'}></span>{/if}<small>{names[i]}</small>
  {:else}<span>{i}</span>{#if i===g.door}<small>Open</small>{/if}{/if}
  </button>
  {/each}
  </div>
  <footer>
  {#if preview&&preview<=g.seen}<b>{names[preview]}</b>　{status[preview]}　·　{hints[preview]||'Enter ↗'}
- {:else if preview>20}Door {preview} · The demo ends at door 20
  {:else if preview>g.door}{goals[preview-1]} to open {names[preview]}
  {:else if notice}{notice}
  {:else if !g.seen}✦　 Open door 1 to begin　 ✦
- {:else if ended}Three lanterns home. Solveig left a star by the gate.
- {:else}{g.seen} of 20 workshops open　·　{goals[g.door]}{/if}
+ {:else if ended}All 36 wishes delivered. There’s a letter from Liv in the journal.
+ {:else}{g.seen} of 24 workshops open　·　{goals[g.door]}{/if}
  </footer>
  {:else}
  <nav>
@@ -228,6 +236,7 @@
  <div class="stocks"><b>{fmt(g.logs)}</b> {unit(g.logs,"log")}　 <b>{r.rate.toFixed(2)}</b>/s
  {#if g.door>=2}　 ·　 {amount(g.planks,"plank")}　 {amount(g.beams,"beam")}{/if}
  {#if g.door>=3}　 ·　 {fmt(g.coal)} charcoal{/if}</div>
+ {#if g.seen===24&&d!==24}<button onclick={()=>enter(24,0)}>Christmas Eve</button>{/if}
  <button class="watch" onclick={()=>open('Pocket watch')}>{@render picture(15)} {speed?'5× ':''}{sec(g.watch/1000)}</button>
  <button onclick={()=>journal(d)}>Journal</button><button aria-label="Settings" onclick={()=>open('Settings')}>⚙</button>
  </nav>
@@ -237,13 +246,20 @@
  <div class="heading"><span>DECEMBER　{d}</span><h1>{names[d]}</h1></div>
  <div class="painting">
  <Scene {atmosphere} day={d} still={g.still} lit={flame}/>
- <button class="pin" onclick={()=>select(0)}>{['','Woodlot','Worksite','Hearth','Roster','Vat','Letters','Tunnels','Furnace','Catalogue','Oven','Machines','Stations','Pair','Loom','Table','Studies','Charms','Fittings','Chart','Outlook'][d]}　→</button>
- <button class="pin second" onclick={()=>select(1)}>{['','Tool shed','Sawmill','Flue','Olav','Bindery','Guides','Haulage','Patterns','Line','Rota','Power','Train','Trails','Patterns','Batch','Engines','Practice','Load','Survey','Instruments'][d]}　→</button>
- {#if d===1}<div class="treebar">{#each Array(plots(g)) as _,i}{@render picture(i<g.trees?4:i<g.trees+g.growing.length?5:6)}{/each}</div>
+ <button class="pin" onclick={()=>select(0)}>{['','Woodlot','Worksite','Hearth','Roster','Vat','Letters','Tunnels','Furnace','Catalogue','Oven','Machines','Stations','Pair','Loom','Table','Studies','Charms','Fittings','Chart','Outlook','Branches','Clock','Bags','Flight'][d]}　→</button>
+ <button class="pin second" onclick={()=>select(1)}>{['','Tool shed','Sawmill','Flue','Olav','Bindery','Guides','Haulage','Patterns','Line','Rota','Power','Train','Trails','Patterns','Batch','Engines','Practice','Load','Survey','Instruments','Keepsakes','Gears','Tags','Route'][d]}　→</button>
+ {#if d===21}
+ {#each [[50,8],[43,29],[56,34],[46,42],[61,48],[37,51],[52,56],[41,63],[59,66]] as loc,i}
+ {#if g.baubles[i]}<span class="ornament" aria-hidden="true" style:left={loc[0]+'%'} style:top={loc[1]+'%'}>{['✦','♞','♥','♢','❧','☾','❄','✧','♥'][i]}</span>{/if}
+ {/each}
+ <div class="buildings">{#each labels[d] as title,i}<button class:marked={title===tab} onclick={()=>select(i)}>{title}</button>{/each}</div>
+ {:else if d===1}<div class="treebar">{#each Array(plots(g)) as _,i}{@render picture(i<g.trees?4:i<g.trees+g.growing.length?5:6)}{/each}</div>
  {:else if d===2}<div class="buildings">{#each projects.slice(0,4) as p,i}
  <button class:finished={g.built[i]} class:marked={g.target===i} disabled={g.built[i]||g.job===i||!p.needs.every(x=>g.built[x])} onclick={()=>{select(0);g.target=i;g.mode=0;g.quota=0}}>{@render picture(i+8)}{g.built[i]?'✓ ':''}{i===0?'Bench':p.name}</button>
  {/each}</div>
  {:else if d===3}<div class="treebar">{flame?flame+' heat · '+Math.ceil(g.fire)+'s left':'Cold stove'}　{g.fuel===3?sec(g.coal*6)+' in reserve':''}</div>
+ {:else if d===24}
+ <div class="trailLights">{#each places as place,i}<button title={place} aria-label={place+' bag'} class:homeward={g.stopsHome[i]} class:bound={g.legTarget===i+1&&!g.stopsHome[i]} onclick={()=>{g.destinationWish=i;select(1)}}>{g.stopsHome[i]?'✦':i+1}</button>{/each}</div>
  {:else if d>=17}
  <div class="buildings">{#each labels[d] as title,i}<button class="finished" class:marked={title===tab} onclick={()=>select(i)}>{title}</button>{/each}</div>
  {:else if d>=13}
@@ -284,6 +300,9 @@
  {:else if d===6}<b>{amount(g.wishes[0],"train")}　·　{amount(g.wishes[1],"bear")}　·　{amount(g.wishes[2],"boat")}</b><div>{amount(g.guides.filter(Boolean).length,"sorting guide")}</div>
  {:else if d===7}<b>Steady haul · {baseYield(g,0)} coal + {baseYield(g,1)} ore every {mineCycle(g)}s</b><div>{amount(g.veins.filter(Boolean).length,"seam")} open</div>
  {:else if d===8}<b>{fmt(g.ore)} iron ore　·　{fmt(g.rock)} mineral coal</b><div>{amount(g.furnaces,"furnace")} · {g.axles?'Axles reserved':g.door>=9?'At the toy bench':'No axles yet'}</div>
+ {:else if d>=21}
+ <b>{status[d]}</b>
+ <div>{d===21?'The spruce by the gate':d===22?g.beats+' / 3 weights wound':d===23?g.sealing?places[g.sealing-1]+' · '+Math.ceil(g.wax)+'s':'At the sorting table':ended?'Home for Christmas':g.flying?'Over '+places[g.legTarget-1]+' · '+Math.ceil(g.leg)+'s':'Workshop mode · Flight clock paused'}</div>
  {:else if d>=17}
  <b>{status[d]}</b>
  <div>{d===17?g.charm?spells[g.charm-1]+' · '+Math.ceil(g.glow)+'s':'The stone is still':g.flight?'Back in '+Math.ceil(g.flight)+'s':d===18?g.tests.filter(Boolean).length+' / 3 circuits':d===19?sites[g.pin]:coasts[g.region]+' · New reading in '+Math.ceil(60-g.weatherClock%60)+'s'}</div>
@@ -304,14 +323,15 @@
  </div>
  </article>
  <section>
- <button class="goal" onclick={()=>d<g.door?enter(d+1):ended?journal(26):select(d===1?3:d===8?2:0)}>
+ <button class="goal" onclick={()=>d<g.door?enter(d+1):ended?journal(32):select(d===1?3:d===8?2:0)}>
  <small>{d<g.door?'NEXT DOOR　 →':ended?'WORKSHOP JOURNAL':'ON THE LIST'}</small>
- {d<g.door?names[d+1]:ended?'The glass star':goals[d]}
- <progress max="1" value={d<g.door?1:d>=17?skyProgress(g):d>=13?hillProgress(g):d>=9?winterProgress(g):d===1?Math.min(1,total/2400):d===2?g.built.slice(0,4).filter(Boolean).length/4:d===3?g.proof/60:d===4?g.trained.filter(Boolean).length/3:d===5?(Math.min(1,g.printed/180)+Number(g.books.some(Boolean)))/2:d===6?g.sorted/24:d===7?(Number(g.veins[0])+Number(g.veins[1])+Math.min(1,g.mined/120))/3:ended?1:g.gear[3]?.8:g.gear.some(Boolean)?.5:Math.min(.4,g.iron/60)}></progress>
+ {d<g.door?names[d+1]:ended?'A letter from Liv':goals[d]}
+ <progress max="1" value={d<g.door?1:d>=21?eveProgress(g):d>=17?skyProgress(g):d>=13?hillProgress(g):d>=9?winterProgress(g):d===1?Math.min(1,total/2400):d===2?g.built.slice(0,4).filter(Boolean).length/4:d===3?g.proof/60:d===4?g.trained.filter(Boolean).length/3:d===5?(Math.min(1,g.printed/180)+Number(g.books.some(Boolean)))/2:d===6?g.sorted/24:d===7?(Number(g.veins[0])+Number(g.veins[1])+Math.min(1,g.mined/120))/3:ended?1:g.gear[3]?.8:g.gear.some(Boolean)?.5:Math.min(.4,g.iron/60)}></progress>
  </button>
  <div class="tabs">{#each labels[d] as name,i}<button class:on={tab===name} onclick={()=>select(i)}>{name}</button>{/each}</div>
  <div class="panel" bind:this={panel}>
  {#if tab==='Supply'}{@render supply()}
+ {:else if d>=21}{#key d}<Eve bind:g {tab} {select} {enter} {ask} change={update}/>{/key}
  {:else if d>=17}{#key d}<Sky bind:g {tab} {select} {enter} change={update}/>{/key}
  {:else if d>=13}{#key d}<Hills bind:g {tab} {select} {enter} change={update}/>{/key}
  {:else if d>=9}{#key d}<Winter bind:g {tab} {select} {enter} change={update}/>{/key}
@@ -434,7 +454,7 @@
  {#if !g.promoted}
  <p>After replanting · at least {(g.record/2).toFixed(2)}/s. The kiln needs 0.8 logs/s. Pause the mill if you want to rebuild faster.</p>
  <p>Olav can spend 30% of the harvest on tools. Replacing the first two levels of both costs 144 logs. All eight cost 720.</p>
- <button class="primary" disabled={!g.trained[0]} onclick={()=>ask('Replant the forest and promote Olav? The saw teeth and planting tools go back to level zero.',()=>{update(()=>promote(g));checkpoint();journal(22)})}>{g.trained[0]?'Replant forest':'Train Olav first'}</button>
+ <button class="primary" disabled={!g.trained[0]} onclick={()=>ask('Replant the forest and promote Olav? The saw teeth and planting tools go back to level zero.',()=>{update(()=>promote(g));checkpoint();journal(26)})}>{g.trained[0]?'Replant forest':'Train Olav first'}</button>
  {:else}<label>Tool budget {g.budget}% <input type="range" min="0" max="100" bind:value={g.budget}></label>{/if}
  {/if}
  </div>
@@ -445,17 +465,23 @@
 </main>
 {/if}
 
-<dialog bind:this={dialog} onclose={()=>{if(!dialog.open)modal=''}}>
+<dialog class:epilogue={modal==='Workshop journal'&&page===32} bind:this={dialog} onclose={()=>{if(!dialog.open)modal=''}}>
  <button class="x" aria-label="Close" onclick={close}>×</button>
  <div class="eyebrow">THE NORTH POLE　✦</div>
  <h2>{modal}</h2>
  {#if modal==='Workshop journal'}
- <h3>{names[page]||['The long boards','Replanting','First shift','Liv’s train','At the stable gate','The empty crate','The glass star'][page-21]}</h3>
+ <h3>{names[page]||['The long boards','Replanting','First shift','Liv’s train','At the stable gate','The empty crate','The glass star','A letter from Liv'][page-25]}</h3>
  {@const lines=entries[page].split('\n— ')}
  <div class="ink" data-writer={lines[1]}>{lines[0]}<div class="signature">— {lines[1]}</div></div>
- {#if g.seen>1}<div class="pair">{#each entries as _,i}{#if i>0&&(i<=g.seen||i===21&&g.built[0]||i===22&&g.promoted||i===23&&g.done||i===24&&g.door>=9||i===25&&g.delivered||i===26&&g.door>=17||i===27&&ended)}<button class:on={page===i} onclick={()=>page=i}>{i<21?i:['Bench','Olav','Shift','Liv','Sled','Crate','Star'][i-21]}</button>{/if}{/each}</div>{/if}
+ {#if page===32}
+ <div class="ticket">
+ <div class="ticketTrain"><span class="object" style="background-position:0% 33.333%"></span></div>
+ <div><small>LIV’S RAILWAY　 ✧　 24 DEC</small><b>Station ↔ Dog’s bed</b><small>Good for as many trips as you like</small></div>
+ <span class="stub">№ 001</span>
+ </div>
+ {:else if g.seen>1}<div class="pair">{#each entries as _,i}{#if i>0&&(i<=g.seen||i===25&&g.built[0]||i===26&&g.promoted||i===27&&g.done||i===28&&g.door>=9||i===29&&g.delivered||i===30&&g.door>=17||i===31&&g.door>=21||i===32&&g.winters)}<button class:on={page===i} onclick={()=>page=i}>{i<25?i:['Bench','Olav','Shift','Liv','Sled','Crate','Star','Ticket'][i-25]}</button>{/if}{/each}</div>{/if}
  <button class="primary" onclick={close}>Continue</button>
- {#if page>=23}<button onclick={()=>{close();enter(0)}}>Return to calendar</button>{/if}
+ {#if page>=27&&page<32}<button onclick={()=>{close();enter(0)}}>Return to calendar</button>{/if}
  {:else if modal==='Settings'}
  <label>Ambient wind<input type="range" bind:value={g.ambience} onchange={()=>sound(g,0)}></label>
  <label>Effects<input type="range" bind:value={g.sound} onchange={()=>sound(g)}></label>

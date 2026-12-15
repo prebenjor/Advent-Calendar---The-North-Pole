@@ -83,6 +83,28 @@ dialog h2{margin:.4em 0}
 .x{position:absolute;right:1em;top:1em;border:0;font-size:1.2em}
 .ink{white-space:pre-line;font:500 1.55em/1.3 Caveat,cursive;margin:.5em 0 1em}
 .toast,.warn{position:fixed;z-index:5;top:4em;left:50%;transform:translateX(-50%);background:#ffedbf;color:var(--pine);box-shadow:0 3px 14px #132a3299;padding:.6em 1em}
+.holy{background:radial-gradient(ellipse at 26% 5%,#224557,#08192b 75%);color:#ffe8b7}
+.holy .heading,.holy .heading span,.holy .caption,.holy .caption b{color:#ffe5a0}
+.holy .painting{border:2px solid #deb46a;box-shadow:0 0 34px #d6bd6733}
+.holy section{color:#253f38;background:var(--paper);border:1px solid #d9b066}
+.epilogue{width:min(540px,90vw);padding:1.5em}
+.epilogue .ink{margin:.3em 0;font-size:clamp(18px,3vh,25px)}
+.ticket{display:flex;gap:.6em;align-items:center;justify-content:space-between;margin:1em 0;color:#843825;background:#f2d39a;border:3px double #a36138;box-shadow:1px 2px 3px #512e1c38;transform:rotate(-1.8deg);padding:.45em .7em}
+.ticket b{font:700 1.12em 'Alegreya'}
+.ticket small{font-size:.77em;letter-spacing:.045em}
+.ticketTrain .object{width:3.5em}
+.stub{border-left:2px dashed #a36138;padding:.8em .3em;font-weight:700;white-space:nowrap}
+.ornament{position:absolute;transform:translate(-50%,-50%);font-size:1.3em;color:#ffe896;background:#97291d;border-radius:100%;border:1px solid #ffca75;box-shadow:0 0 12px #ffbd42;width:1.36em;line-height:1.32em;text-align:center;pointer-events:none}
+.ornament:nth-child(even){background:#255446}
+.trailLights{position:absolute;bottom:0;left:0;width:100%;display:grid;grid-template-columns:repeat(12,1fr);padding:14px 6px 6px;background:linear-gradient(transparent,#061833cc)}
+.trailLights button{padding:0;border:0;background:#112d49ab;color:#ffedc2}
+.trailLights button.homeward{color:#ffd678;font-size:1.45em;text-shadow:0 0 10px #ffcd4f}
+.trailLights button.bound{background:#b83724;outline:1px solid #ffd694}
+@media(max-width:1100px){.trailLights{grid-template-columns:repeat(6,1fr)}}
+.spread .painting .scene.treeScene{top:0;transform:translateX(-50%)}
+.holy .goal{background:#793325}
+.holy aside button{background:#123746}
+.holy aside button.on{background:#ac4328}
 .still *{animation:none;transition:none}
 @media(max-width:1100px){.spread{grid-template-columns:1.2fr 1fr}aside{display:none}.panel{padding:1em}.stocks{font-size:.9em}nav{gap:4px;padding:6px}nav button{padding:.45em}.grid{width:94vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -100,6 +122,7 @@ dialog h2{margin:.4em 0}
 .buildings .art{width:min(6vw,9vh);display:block;margin:auto}
 .buildings button:not(.finished) .art{filter:grayscale(.95);opacity:.68}
 .buildings .finished .art{filter:drop-shadow(0 0 4px #ffca68)}
+.art.site.eve{background-image:url(/eve-icons.png)}
 .art.site.sky{background-image:url(/sky-icons.png)}
 .art.site{background-image:url(/sites.png);background-size:200% 200%}
 dialog .pair{flex-wrap:wrap}

@@ -188,6 +188,24 @@ try {
   await p.waitForTimeout(900);await shot(i===2?'day':'night')
  }
  await p.reload();await p.waitForSelector('main');assert.deepEqual((await state()).reports,[1,1,1])
+ await click('Door 21 Christmas Tree');await click('Continue');await shot('tree')
+ for(const name of [/Glass star/,/Carved horse/,/Woven heart/,/Brass bell/,/Red tassel/])await click(name)
+ await step(1);await click(/NEXT DOOR/);await click('Continue');await click('Gears');await click(/Fit gear/);await click(/Fit gear/);await step(600)
+ await click('Clock');await shot('clock')
+ for(let i=0;i<3;i++)await click(/Wind a weight/)
+ await step(1);await click(/NEXT DOOR/);await click('Continue')
+ await toggle('Seal ready bags automatically');await step(62);await shot('dispatch')
+ await click(/NEXT DOOR/);await click('Continue');await toggle('Stretch the night')
+ await click(/Ring the bells/);await step(12);await shot('eve');await click(/Light the way/);assert.equal((await state()).aid,1)
+ await click(/Pause flight/);const paused=await state();await step(35);assert.equal((await state()).leg,paused.leg)
+ await click(/Resume flight/);await step(220);await shot('midnight')
+ const inFlight=await state()
+ await click(/Calendar/);await p.reload();await p.waitForSelector('main')
+ assert.equal((await state()).flying,false);assert.equal((await state()).lastStop,inFlight.lastStop)
+ await click('Door 24 Christmas Eve');await click(/Resume flight/);await step(1800)
+ assert.equal((await state()).winters,1);await shot('letter-home');await click('Continue');await shot('homecoming')
+ await click(/Read the postcards/);await shot('postcards');await click(/Calendar/);await p.waitForTimeout(900);await shot('twentyfour')
+ await p.reload();await p.waitForSelector('main');assert.equal((await state()).winters,1)
  await p.setViewportSize({width:1024,height:768})
  await click('Door 14 Textiles');await click('Loom')
  const woven=(await state()).woven
@@ -202,7 +220,7 @@ try {
  await t.goto(url);await t.locator('.ready').tap();await t.getByText('Continue').tap();await t.getByText('Cut trees').tap()
  await t.waitForTimeout(600);assert.ok(await t.evaluate(()=>JSON.parse(window.render_game_to_text()).logs>0))
  await t.screenshot({path:'output/tablet.jpg'})
- assert.deepEqual(errors,[]);console.log('Twenty doors, training, promotion, restore, tab lock and touch passed.')
+ assert.deepEqual(errors,[]);console.log('Twenty-four doors, training, promotion, restore, tab lock and touch passed.')
 } catch(e){console.log(await state());await shot('failure');throw e}finally{await browser.close()}
 
 

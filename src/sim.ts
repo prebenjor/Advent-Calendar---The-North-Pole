@@ -1,16 +1,17 @@
 import {chapter,chapterTick,unlock,sawTime,boardYield} from './chapter'
+import {eve,eveTick} from './eve'
 import {sky,skyTick} from './sky'
 import {hills,hillTick} from './hills'
 import {winter,winterTick} from './winter'
 import {projects} from './content'
 export function fresh(){
- return {...sky(),...hills(),...winter(),...chapter(),version:5,revision:0,saved:0,day:0,door:1,seen:0,time:0,rem:0,watch:0,
+ return {...eve(),...sky(),...hills(),...winter(),...chapter(),version:6,revision:0,saved:0,day:0,door:1,seen:0,time:0,rem:0,watch:0,
   logs:0,life:0,seeds:0,trees:20,growing:[] as number[],nursery:0,old:0,trunks:0,age:0,
   levels:[0,0,0,0,0,0,0],cut:0,plant:0,order:0,high:0,deposit:false,qual:0,record:0,candidate:0,steady:0,floorCredit:0,
   planks:0,beams:0,scraps:0,built:projects.map(()=>false),job:-1,left:0,target:0,mode:0,batch:0,saw:0,quota:0,
   reserve:0,priority:true,limit:0,spent:0,turn:false,kiln:0,coal:0,ash:0,kilnOn:true,fire:0,fuel:0,burn:0,heat:2,fertilized:false,proof:0,
   xp:[-1,-1,-1],trained:[false,false,false],policy:[true,true,true],promoted:false,budget:30,purse:0,done:false,
-  sound:0,ambience:0,still:false,sections:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+  sound:0,ambience:0,still:false,sections:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
 }
 export type Game=ReturnType<typeof fresh>
 export const plots=(g:Game)=>20+4*Number(g.built[2])-g.old-g.nursery
@@ -196,6 +197,7 @@ function tick(g:Game){
   winterTick(g)
   hillTick(g)
   skyTick(g)
+  eveTick(g)
   const working=[chopped||r.c>0&&(g.trees>0||g.growing.length>0),g.saw>0,g.fire>0]
   for(let i=0;i<3;i++)if(g.xp[i]>=0&&working[i])g.xp[i]=Math.min(300,g.xp[i]+.25)
   if(g.promoted&&g.budget&&!(g.priority&&g.kilnOn&&!g.kiln&&g.logs-g.reserve<12)){
@@ -210,6 +212,7 @@ export function advance(g:Game,ms:number,speed=false){
  while(g.rem>=250){g.rem-=250;tick(g)}
 }
 export function away(g:Game,ms:number){
+ g.flying=false
  ms=Math.max(0,ms)
  advance(g,Math.min(ms,7200000))
  g.watch=Math.min(1800000,g.watch+Math.max(0,ms-7200000)/20)
